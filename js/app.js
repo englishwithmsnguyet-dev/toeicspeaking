@@ -7,7 +7,6 @@
     'use strict';
 
     const ALLOWED_CLASSES = ['TOEIC2026'];
-    const REQUIRED_PASSWORD = 'STUDYHARD';
     const THEME_STORAGE_KEY = 'toeic_speaking_theme_v1';
     const TEACHER_TOOLS_STORAGE_KEY = 'toeic_speaking_show_teacher_tools_v1';
     const LOCKED_VIEWS = new Set(['part3', 'part4', 'part5', 'mock01', 'mock02']);
@@ -188,7 +187,7 @@
         if (displayEl) displayEl.textContent = 'Khách';
 
         showLoginError('');
-        ['fullName', 'classCode', 'accessPassword'].forEach((id) => {
+        ['fullName', 'classCode'].forEach((id) => {
             const el = $(id);
             if (el) el.value = '';
         });
@@ -300,11 +299,9 @@
 
         const fullNameEl = $('fullName');
         const classCodeEl = $('classCode');
-        const passEl = $('accessPassword');
 
         const nameInput = (fullNameEl ? fullNameEl.value : '').replace(/\s+/g, ' ').trim();
         const classInput = (classCodeEl ? classCodeEl.value : '').replace(/\s+/g, '').trim().toUpperCase();
-        const passInput = (passEl ? passEl.value : '').trim();
 
         if (!nameInput || nameInput.length < 2) {
             showLoginError('⚠️ Vui lòng nhập đầy đủ Họ và tên học viên.');
@@ -323,19 +320,6 @@
             if (!ALLOWED_CLASSES.includes(classInput)) {
                 showLoginError(`⚠️ Mã lớp "${classInput}" không hợp lệ! Vui lòng kiểm tra và nhập đúng mã lớp được Miss Nguyệt cấp.`);
                 if (classCodeEl) classCodeEl.focus();
-                return;
-            }
-            if (!passInput) {
-                showLoginError('⚠️ Vui lòng nhập Mật khẩu truy cập.');
-                if (passEl) passEl.focus();
-                return;
-            }
-            if (passInput.toUpperCase() !== REQUIRED_PASSWORD) {
-                showLoginError('⚠️ Mật khẩu truy cập chưa chính xác! Vui lòng nhập lại.');
-                if (passEl) {
-                    passEl.value = '';
-                    passEl.focus();
-                }
                 return;
             }
         }
@@ -479,39 +463,10 @@
         const form = $('login-form');
         if (form) form.addEventListener('submit', handleLoginSubmit);
 
-        const btnTogglePwd = $('btn-toggle-pwd');
-        const pwdInputEl = $('accessPassword');
-        const pwdIconEl = $('toggle-pwd-icon');
-        if (btnTogglePwd && pwdInputEl) {
-            btnTogglePwd.addEventListener('click', () => {
-                const isPwd = pwdInputEl.type === 'password';
-                pwdInputEl.type = isPwd ? 'text' : 'password';
-                if (pwdIconEl) {
-                    pwdIconEl.className = isPwd ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
-                }
-            });
-        }
-
-        function syncTeacherHint() {
-            const nm = ($('fullName')?.value || '').trim();
-            const cl = ($('classCode')?.value || '').trim();
-            if (!pwdInputEl) return;
-            if (isTeacherLogin(nm, cl)) {
-                pwdInputEl.required = false;
-                pwdInputEl.placeholder = 'Tài khoản Giáo viên — không cần mật khẩu ✨';
-            } else {
-                pwdInputEl.required = true;
-                pwdInputEl.placeholder = 'Nhập mật khẩu truy cập...';
-            }
-        }
-
-        ['fullName', 'classCode', 'accessPassword'].forEach((id) => {
+        ['fullName', 'classCode'].forEach((id) => {
             const el = $(id);
             if (el) {
-                el.addEventListener('input', () => {
-                    showLoginError('');
-                    syncTeacherHint();
-                });
+                el.addEventListener('input', () => showLoginError(''));
             }
         });
     }
