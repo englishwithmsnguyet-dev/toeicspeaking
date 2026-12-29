@@ -602,7 +602,7 @@
             id: 8,
             label: 'TRANH 08',
             title: 'Nhân viên tiệm bánh bưng khay bánh nóng',
-            img: 'media/part2/p2_pic_8.jpg',
+            img: 'media/part2/p2_pic_8.jpg?v=20261229_hd',
             source: 'PrepEdu',
             analysis: [
                 'Bên trong một tiệm bánh / bếp bánh (inside a bakery).',
@@ -644,7 +644,7 @@
             id: 9,
             label: 'TRANH 09',
             title: 'Chàng trai chơi đàn violin trong công viên',
-            img: 'media/part2/p2_pic_9.jpg',
+            img: 'media/part2/p2_pic_9.jpg?v=20261229_hd',
             source: 'PrepEdu',
             analysis: [
                 'Ngoài trời trong một công viên thành phố (city park).',
@@ -686,7 +686,7 @@
             id: 10,
             label: 'TRANH 10',
             title: 'Nhân viên pha chế tại quầy quán cà phê',
-            img: 'media/part2/p2_pic_10.jpg',
+            img: 'media/part2/p2_pic_10.jpg?v=20261229_hd',
             source: 'PrepEdu',
             analysis: [
                 'Góc nhìn từ trên xuống bên trong quán cà phê (coffee shop).',
@@ -728,7 +728,7 @@
             id: 11,
             label: 'TRANH 11',
             title: 'Nhóm bạn quây quần bên lửa trại',
-            img: 'media/part2/p2_pic_11.jpg',
+            img: 'media/part2/p2_pic_11.jpg?v=20261229_hd',
             source: 'PrepEdu',
             analysis: [
                 'Nhóm bạn đi cắm trại ngoài trời gần núi (camping trip).',
@@ -770,7 +770,7 @@
             id: 12,
             label: 'TRANH 12',
             title: 'Các nhà sư trong ngôi chùa cổ',
-            img: 'media/part2/p2_pic_12.jpg',
+            img: 'media/part2/p2_pic_12.jpg?v=20261229_hd',
             source: 'PrepEdu',
             analysis: [
                 'Bên trong hành lang một ngôi chùa cổ (old temple hallway).',
@@ -812,7 +812,7 @@
             id: 13,
             label: 'TRANH 13',
             title: 'Ba cô gái uống cà phê ngoài trời',
-            img: 'media/part2/p2_pic_13.jpg',
+            img: 'media/part2/p2_pic_13.jpg?v=20261229_hd',
             source: 'PrepEdu',
             analysis: [
                 '3 cô gái ngồi quanh bàn ngoài trời nhiều cây xanh.',
@@ -854,7 +854,7 @@
             id: 14,
             label: 'TRANH 14',
             title: 'Hai đồng nghiệp nghỉ giải lao tại phòng ăn văn phòng',
-            img: 'media/part2/p2_pic_14.jpg',
+            img: 'media/part2/p2_pic_14.jpg?v=20261229_hd',
             source: 'PMP English',
             analysis: [
                 'Hai đồng nghiệp nữ ngồi trong khu nghỉ giải lao / pha cà phê văn phòng (break area).',
@@ -889,7 +889,7 @@
             id: 15,
             label: 'TRANH 15',
             title: 'Người đi xe đạp và đi bộ ven sông cạnh tàu điện',
-            img: 'media/part2/p2_pic_15.jpg',
+            img: 'media/part2/p2_pic_15.jpg?v=20261229_hd',
             source: 'PMP English',
             analysis: [
                 'Con đường ven sông ngoài trời tại một thành phố châu Âu.',
@@ -924,7 +924,7 @@
             id: 16,
             label: 'TRANH 16',
             title: 'Nhân viên thuyết trình biểu đồ trong phòng họp kính',
-            img: 'media/part2/p2_pic_16.jpg',
+            img: 'media/part2/p2_pic_16.jpg?v=20261229_hd',
             source: 'PMP English',
             analysis: [
                 'Buổi họp / thuyết trình trong phòng họp hiện đại có vách kính.',
@@ -959,7 +959,7 @@
             id: 17,
             label: 'TRANH 17',
             title: 'Nữ du khách xem bản đồ ven sông gần cầu và tòa nhà cao tầng',
-            img: 'media/part2/p2_pic_17.jpg',
+            img: 'media/part2/p2_pic_17.jpg?v=20261229_hd',
             source: 'PMP English',
             analysis: [
                 'Cảnh ngoài trời ven sông vào ngày nắng đẹp, nền là đường chân trời thành phố.',
@@ -994,7 +994,7 @@
             id: 18,
             label: 'TRANH 18',
             title: 'Nữ nhân viên xem điện thoại ngoài khuôn viên văn phòng kính',
-            img: 'media/part2/p2_pic_18.jpg',
+            img: 'media/part2/p2_pic_18.jpg?v=20261229_hd',
             source: 'PMP English',
             analysis: [
                 'Khuôn viên ngoài trời của một tòa nhà văn phòng hiện đại.',
@@ -1029,7 +1029,7 @@
             id: 19,
             label: 'TRANH 19',
             title: 'Diễn giả thuyết trình trong hội thảo có khán giả chụp ảnh slide',
-            img: 'media/part2/p2_pic_19.jpg',
+            img: 'media/part2/p2_pic_19.jpg?v=20261229_hd',
             source: 'PMP English',
             analysis: [
                 'Phòng hội thảo / đào tạo doanh nghiệp sáng sủa, có cửa kính lớn bên trái.',
