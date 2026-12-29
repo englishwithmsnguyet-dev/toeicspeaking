@@ -1059,6 +1059,41 @@
                     { en: 'Overall, it looks like a successful business workshop.', vi: 'Nhìn chung, trông như một buổi hội thảo thành công.' }
                 ]
             ]
+        },
+        {
+            id: 20,
+            label: 'TRANH 20',
+            title: 'Khách nữ chọn giày cao gót tại cửa hàng thời trang',
+            img: 'media/part2/p2_pic_20.jpg',
+            source: 'Sưu tầm',
+            analysis: [
+                'Trong một cửa hàng giày dép sáng sủa, hiện đại với kệ trưng bày màu trắng.',
+                'Một cô gái trẻ tóc vàng uốn xoăn, mặc áo len cổ lọ sáng màu đang đứng xem giày.',
+                'Tay cầm chiếc giày cao gót màu be, tay kia chạm vào chiếc giày đỏ trên kệ; xung quanh có nhiều giày nâu, bốt đen và túi xách.',
+                'Cô ấy có vẻ đang so sánh hai mẫu giày để chọn mua.'
+            ],
+            hints: [
+                [
+                    { en: 'The picture shows a woman shopping in a bright shoe store.', vi: 'Bức ảnh cho thấy một người phụ nữ đang mua sắm trong cửa hàng giày sáng sủa.' },
+                    { en: 'This is a picture of a customer browsing high-heeled shoes on display.', vi: 'Đây là bức ảnh về một khách hàng đang xem giày cao gót trưng bày.' },
+                    { en: 'This picture seems to have been taken inside a modern fashion boutique.', vi: 'Bức ảnh có vẻ được chụp bên trong một cửa hàng thời trang hiện đại.' }
+                ],
+                [
+                    { en: 'A young woman with wavy blonde hair is standing by the shelves.', vi: 'Một cô gái trẻ tóc vàng gợn sóng đang đứng cạnh kệ trưng bày.' },
+                    { en: 'She is wearing a light sweater and holding a beige high heel.', vi: 'Cô ấy mặc áo len sáng màu và đang cầm một chiếc giày cao gót màu be.' },
+                    { en: 'I can see her looking closely at the shoe in her hand.', vi: 'Tôi thấy cô ấy đang nhìn kỹ chiếc giày trên tay mình.' }
+                ],
+                [
+                    { en: 'With her other hand, she is touching a red shoe on display.', vi: 'Tay kia của cô ấy đang chạm vào một chiếc giày màu đỏ trên kệ.' },
+                    { en: 'On the white shelves, many shoes, boots, and bags are arranged neatly.', vi: 'Trên các kệ trắng, nhiều giày, bốt và túi xách được sắp xếp gọn gàng.' },
+                    { en: 'On the right side, there is a pair of black ankle boots on the lower shelf.', vi: 'Ở bên phải, có một đôi bốt đen cổ thấp đặt trên kệ dưới.' }
+                ],
+                [
+                    { en: 'It seems like she is comparing two pairs of shoes.', vi: 'Có vẻ như cô ấy đang so sánh hai đôi giày.' },
+                    { en: 'The store looks very clean, bright, and well-organized.', vi: 'Cửa hàng trông rất sạch sẽ, sáng sủa và ngăn nắp.' },
+                    { en: 'Overall, it looks like she is choosing shoes to buy.', vi: 'Nhìn chung, có vẻ cô ấy đang chọn giày để mua.' }
+                ]
+            ]
         }
     ];
 
@@ -1339,7 +1374,7 @@
                         ` : ''}
                     </div>
 
-                    <!-- Phòng Ghi Âm & Nộp Bài Chấm Điểm Supabase (testId: 211..229) -->
+                    <!-- Phòng Ghi Âm & Nộp Bài Chấm Điểm Supabase (testId: 211..230) -->
                     <div id="p2SpeakingStudioMount"></div>
 
                     <!-- Nút ẩn/hiện GỢI Ý TỪNG BƯỚC & BÀI MẪU -->
@@ -1522,7 +1557,7 @@
                         <button type="button" class="p2-main-tab ${this.activeMainTab === 'strategy' ? 'active' : ''}" data-main-tab="strategy" onclick="Part2Manager.selectMainTab('strategy')">🧭 Chiến thuật 4 bước</button>
                         <button type="button" class="p2-main-tab ${this.activeMainTab === 'vocab' ? 'active' : ''}" data-main-tab="vocab" onclick="Part2Manager.selectMainTab('vocab')">📚 Từ vựng (137)</button>
                         <button type="button" class="p2-main-tab ${this.activeMainTab === 'samples' ? 'active' : ''}" data-main-tab="samples" onclick="Part2Manager.selectMainTab('samples')">🎯 4 bài mẫu 30s</button>
-                        <button type="button" class="p2-main-tab ${this.activeMainTab === 'practice' ? 'active' : ''}" data-main-tab="practice" onclick="Part2Manager.selectMainTab('practice')">🖼️ Thực hành 19 tranh</button>
+                        <button type="button" class="p2-main-tab ${this.activeMainTab === 'practice' ? 'active' : ''}" data-main-tab="practice" onclick="Part2Manager.selectMainTab('practice')">🖼️ Thực hành 20 tranh</button>
                         <button type="button" class="p2-main-tab ${this.activeMainTab === 'rubric' ? 'active' : ''}" data-main-tab="rubric" onclick="Part2Manager.selectMainTab('rubric')">⚠️ Thang điểm &amp; Lỗi</button>
                     </div>
 
@@ -1820,7 +1855,7 @@
                     <div class="p2-main-pane ${this.activeMainTab === 'practice' ? 'active' : ''}" data-main-pane="practice">
                     <div class="cat-frame-card">
                         <div class="p1-selector-row">
-                            <h3 class="instructions-heading" style="margin:0;border:none;padding:0;">🖼️ Thực Hành 19 Tranh Miêu Tả Chuẩn IIG, PrepEdu &amp; PMP (Q3–Q4)</h3>
+                            <h3 class="instructions-heading" style="margin:0;border:none;padding:0;">🖼️ Thực Hành 20 Tranh Miêu Tả Chuẩn IIG, PrepEdu, PMP &amp; Sưu Tầm (Q3–Q4)</h3>
                             <span class="p1-submit-progress-pill" id="p2SubmittedProgressPill">
                                 📤 Tiến độ nộp bài: <strong>${window.SpeakingStudio ? window.SpeakingStudio.getSubmittedCount(IIG_PICTURES.map((p) => 'part2_pic_' + p.id)) : 0}/${IIG_PICTURES.length} tranh</strong>
                             </span>
