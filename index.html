@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEIC SPEAKING - English with Miss Nguyet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=20261229_v28">
+    <link rel="stylesheet" href="speaking-grader.css?v=20261229_v10">
+</head>
+<body>
+
+    <!-- Login Screen (Miss Nguyet Cat-Paw Signature Card) -->
+    <div id="login-screen" class="screen active">
+        <div class="login-card-custom">
+            <div class="login-teacher-avatar-wrap">
+                <div class="login-teacher-halo">
+                    <img src="miss_nguyet.jpg" alt="Miss Nguyet" class="login-teacher-avatar">
+                </div>
+                <span class="login-teacher-badge">
+                    <i class="fa-solid fa-certificate"></i> LEAD INSTRUCTOR
+                </span>
+            </div>
+
+            <div class="login-brand-tag">
+                <i class="fa-solid fa-graduation-cap"></i> Welcome to Miss Nguyet's Class!
+            </div>
+            <div class="login-course-title">TOEIC SPEAKING (11 CÂU • 20 PHÚT • CHUẨN IIG)</div>
+            <h1 class="login-title-custom">NHẬP THÔNG TIN<br/>ĐỂ BẮT ĐẦU HỌC 🎙️</h1>
+
+            <form id="login-form" novalidate>
+                <div class="input-group-custom">
+                    <label for="fullName">
+                        <i class="fa-solid fa-user-pen" style="color: #6366f1;"></i> HỌ VÀ TÊN HỌC VIÊN:
+                    </label>
+                    <input type="text" id="fullName" placeholder="Nhập đầy đủ họ và tên của bạn..." required autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="input-group-custom">
+                    <label for="classCode">
+                        <i class="fa-solid fa-chalkboard-user" style="color: #0284c7;"></i> MÃ LỚP HỌC:
+                    </label>
+                    <input type="text" id="classCode" placeholder="Nhập mã lớp học..." required autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="input-group-custom">
+                    <label for="accessPassword">
+                        <i class="fa-solid fa-key" style="color: #eab308;"></i> MẬT KHẨU TRUY CẬP:
+                    </label>
+                    <div class="pwd-input-wrap">
+                        <input type="password" id="accessPassword" placeholder="Nhập mật khẩu truy cập..." required autocomplete="off">
+                        <button type="button" id="btn-toggle-pwd" class="btn-toggle-pwd" title="Hiện/Ẩn mật khẩu" aria-label="Hiện/Ẩn mật khẩu">
+                            <i class="fa-regular fa-eye" id="toggle-pwd-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="login-error" class="login-error-msg" role="alert" style="display: none;"></div>
+
+                <button type="submit" id="btn-start-login" class="btn-login-custom">
+                    <span>VÀO HỌC NGAY</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="login-footer-signature">
+                <a href="https://www.facebook.com/MsNguyetTOEIC" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-facebook" style="color: #1877f2;"></i>
+                    <span>ENGLISH WITH MISS NGUYET</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="app-screen" class="screen">
+        <!-- Mobile Backdrop -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleAppSidebar(false)"></div>
+
+        <div class="app-shell">
+            <!-- Left Cat-Paw Pastel Sidebar -->
+            <aside id="app-sidebar" class="app-sidebar">
+                <div class="app-sidebar-brand">
+                    <a href="https://www.facebook.com/MsNguyetTOEIC" target="_blank" rel="noopener noreferrer" class="sidebar-brand-link" title="Ghé thăm Facebook: English with Miss Nguyet">
+                        <div class="sidebar-avatar-box">
+                            <img src="miss_nguyet.jpg" alt="English with Miss Nguyet" class="sidebar-avatar-img">
+                            <span class="sidebar-verified-dot" title="Giáo viên xác thực"><i class="fa-solid fa-check"></i></span>
+                        </div>
+                        <div class="sidebar-brand-info">
+                            <div class="sidebar-brand-name">MISS NGUYET</div>
+                            <div class="sidebar-brand-badge">TOEIC SPEAKING</div>
+                        </div>
+                    </a>
+                    <button type="button" class="sidebar-close-btn" onclick="toggleAppSidebar(false)" title="Thu gọn menu">✕</button>
+                </div>
+
+                <nav class="app-sidebar-nav" aria-label="Điều hướng chính">
+                    <div class="sidebar-nav-section-label">🐾 TỔNG QUAN</div>
+                    <button type="button" class="sidebar-nav-item active" id="nav-home" data-view="home" onclick="navigateSidebar('home')">
+                        <span class="nav-item-icon"><i class="fa-solid fa-house"></i></span>
+                        <span class="nav-item-text">
+                            <span class="nav-item-title">TRANG CHỦ</span>
+                            <span class="nav-item-sub">Định dạng đề thi chuẩn IIG</span>
+                        </span>
+                        <span class="nav-pill-tag">IIG</span>
+                    </button>
+
+                    <div class="sidebar-nav-section-label">📚 BÀI GIẢNG &amp; TỰ LUYỆN</div>
+                    <button type="button" class="sidebar-nav-item" id="nav-part1" data-view="part1" onclick="navigateSidebar('part1')">
+                        <span class="nav-item-icon"><i class="fa-solid fa-book-open-reader"></i></span>
+                        <span class="nav-item-text">
+                            <span class="nav-item-title">PART 01 (Q1–Q2)</span>
+                            <span class="nav-item-sub">Read a Text Aloud</span>
+                        </span>
+                        <span class="nav-pill-tag">6 BÀI</span>
+                    </button>
+
+                    <button type="button" class="sidebar-nav-item" id="nav-part2" data-view="part2" onclick="navigateSidebar('part2')">
+                        <span class="nav-item-icon"><i class="fa-solid fa-image"></i></span>
+                        <span class="nav-item-text">
+                            <span class="nav-item-title">PART 02 (Q3–Q4)</span>
+                            <span class="nav-item-sub">Describe a Picture</span>
+                        </span>
+                        <span class="nav-pill-tag">19 TRANH</span>
+                    </button>
+
+                    <button type="button" class="sidebar-nav-item locked" id="nav-part3" data-view="part3" disabled aria-disabled="true" title="Đang cập nhật — tạm khoá">
+                        <span class="nav-item-icon"><i class="fa-solid fa-comments"></i></span>
+                        <span class="nav-item-text">
+                            <span class="nav-item-title">PART 03 (Q5–Q7)</span>
+                            <span class="nav-item-sub">Đang cập nhật</span>
+                        </span>
+                        <span class="nav-pill-tag nav-pill-lock">🔒</span>
+                    </button>
+
+                    <button type="button" class="sidebar-nav-item locked" id="nav-part4" data-view="part4" disabled aria-disabled="true" title="Đang cập nhật — tạm khoá">
+                        <span class="nav-item-icon"><i class="fa-solid fa-table-list"></i></span>
+                        <span class="nav-item-text">
+                            <span class="nav-item-title">PART 04 (Q8–Q10)</span>
+                            <span class="nav-item-sub">Đang cập nhật</span>
+                        </span>
+                        <span class="nav-pill-tag nav-pill-lock">🔒</span>
+                    </button>
+
+                    <button type="button" class="sidebar-nav-item locked" id="nav-part5" data-view="part5" disabled aria-disabled="true" title="Đang cập nhật — tạm khoá">
+                        <span class="nav-item-icon"><i class="fa-solid fa-lightbulb"></i></span>
+                        <span class="nav-item-text">
+                            <span class="nav-item-title">PART 05 (Q11)</span>
+                            <span class="nav-item-sub">Đang cập nhật</span>
+                        </span>
+                        <span class="nav-pill-tag nav-pill-lock">🔒</span>
+                    </button>
+
+                    <div class="sidebar-nav-section-label">🎙️ PHÒNG THI THỬ CBT</div>
+                    <button type="button" class="sidebar-nav-item locked" id="nav-mock01" data-view="mock01" disabled aria-disabled="true" title="Đang cập nhật — tạm khoá">
+                        <span class="nav-item-icon"><i class="fa-solid fa-microphone-lines"></i></span>
+                        <span class="nav-item-text">
+                            <span class="nav-item-title">MOCK TEST 01</span>
+                            <span class="nav-item-sub">Đang cập nhật</span>
+                        </span>
+                        <span class="nav-pill-tag nav-pill-lock">🔒</span>
+                    </button>
+
+                    <button type="button" class="sidebar-nav-item locked" id="nav-mock02" data-view="mock02" disabled aria-disabled="true" title="Đang cập nhật — tạm khoá">
+                        <span class="nav-item-icon"><i class="fa-solid fa-headset"></i></span>
+                        <span class="nav-item-text">
+                            <span class="nav-item-title">MOCK TEST 02</span>
+                            <span class="nav-item-sub">Đang cập nhật</span>
+                        </span>
+                        <span class="nav-pill-tag nav-pill-lock">🔒</span>
+                    </button>
+                </nav>
+
+                <div class="app-sidebar-footer">
+                    <div class="sidebar-backup-row">
+                        <button type="button" class="sidebar-backup-btn" onclick="exportUserBackup()" title="Sao lưu tiến độ &amp; lịch sử bài sửa theo tên đăng nhập (.json)">
+                            💾 Sao lưu
+                        </button>
+                        <button type="button" class="sidebar-backup-btn restore" onclick="triggerUserRestore()" title="Khôi phục dữ liệu từ file sao lưu .json">
+                            📂 Khôi phục
+                        </button>
+                        <input type="file" id="user-backup-file-input" accept=".json,application/json" style="display:none;" onchange="handleUserRestoreFile(this)">
+                    </div>
+                    <div class="sidebar-cat-tip">
+                        🐾 <strong>Mẹo thi TOEIC Speaking:</strong> Tận dụng tối đa thời gian chuẩn bị (<em>Prep Time</em>) để lên ý nhanh, nói rõ âm cuối và giữ ngữ điệu tự nhiên nhé!
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Main Column -->
+            <div class="app-main-col">
+                <header class="test-header">
+                    <div class="header-left">
+                        <button type="button" id="btn-toggle-sidebar" class="btn-sidebar-toggle" onclick="toggleAppSidebar()" title="Đóng / Mở thanh menu bên trái">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                        <div class="student-info">
+                            <span class="label">Học viên:</span>
+                            <span id="display-name" class="value">Khách</span>
+                        </div>
+                        <div id="active-section-badge" class="test-badge">
+                            🐾 <span id="active-section-label">TRANG CHỦ • CHUẨN IIG</span>
+                        </div>
+                    </div>
+
+                    <div class="header-right">
+                        <a href="https://www.facebook.com/MsNguyetTOEIC" target="_blank" rel="noopener noreferrer" class="brand-signature brand-signature-top" title="English with Miss Nguyet">
+                            <span>🐾 ENGLISH WITH MISS NGUYET</span>
+                        </a>
+                        <button type="button" id="btn-toggle-teacher-tools" class="btn-theme-toggle btn-teacher-tools-toggle" title="Ẩn / Hiện các nút Mode LIVE, Quản Lý &amp; Chấm Speaking">
+                            <i class="fa-solid fa-eye-slash" id="teacher-tools-icon"></i>
+                            <span id="teacher-tools-label">Hiện Quản lý</span>
+                        </button>
+                        <button type="button" id="theme-toggle-btn" class="btn-theme-toggle" title="Bật Đèn / Tắt Đèn">
+                            <i class="fa-solid fa-moon" id="theme-toggle-icon"></i>
+                            <span id="theme-toggle-label">Tắt Đèn</span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Main Scrollable Content -->
+                <main class="main-scroll-area" id="main-scroll-area">
+
+                    <!-- =====================================================
+                         1. TRANG CHỦ — ĐỊNH DẠNG ĐỀ THI TOEIC SPEAKING CHUẨN IIG
+                         ===================================================== -->
+                    <section id="home-section" class="content-section active">
+                        <div class="home-hero-wrap">
+                            <div>
+                                <h1 class="home-hero-title">🐾 TOEIC Speaking — Định Dạng Đề Thi Chuẩn IIG</h1>
+                                <p class="home-hero-sub">Cẩm nang cấu trúc bài thi, phân bổ thời gian, tiêu chí chấm điểm ETS và 8 mức trình độ chính thức do IIG Việt Nam công bố.</p>
+                            </div>
+                            <span class="iig-official-pill">
+                                <i class="fa-solid fa-circle-check"></i> Chuẩn ETS / IIG Việt Nam (Format mới)
+                            </span>
+                        </div>
+
+                        <!-- 4 Quick Stats -->
+                        <div class="hero-stats-grid">
+                            <div class="hero-stat-card stat-sky">
+                                <div class="hero-stat-icon"><i class="fa-solid fa-list-ol"></i></div>
+                                <div>
+                                    <div class="hero-stat-val">11 Câu hỏi</div>
+                                    <div class="hero-stat-label">Gồm 5 dạng bài thi nói</div>
+                                </div>
+                            </div>
+                            <div class="hero-stat-card stat-purple">
+                                <div class="hero-stat-icon"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <div class="hero-stat-val">~20 Phút</div>
+                                    <div class="hero-stat-label">Thi hoàn toàn trên máy tính</div>
+                                </div>
+                            </div>
+                            <div class="hero-stat-card stat-pink">
+                                <div class="hero-stat-icon"><i class="fa-solid fa-trophy"></i></div>
+                                <div>
+                                    <div class="hero-stat-val">0 – 200 Điểm</div>
+                                    <div class="hero-stat-label">Bội số 10 • 8 mức trình độ</div>
+                                </div>
+                            </div>
+                            <div class="hero-stat-card stat-mint">
+                                <div class="hero-stat-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                                <div>
+                                    <div class="hero-stat-val">Ghi âm trực tiếp</div>
+                                    <div class="hero-stat-label">Giám khảo ETS chấm độc lập</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CARD 1: BẢNG CẤU TRÚC ĐỀ THI CHUẨN IIG -->
+                        <div class="cat-frame-card">
+                            <h2 class="instructions-heading">✨ 1. Bảng Cấu Trúc Đề Thi TOEIC Speaking Chuẩn IIG / ETS</h2>
+                            <p class="instructions-intro">
+                                Bài thi <strong>TOEIC Speaking</strong> đánh giá khả năng giao tiếp tiếng Anh nói trong môi trường làm việc quốc tế và đời sống hàng ngày. Thí sinh thực hiện bài thi trực tiếp trên máy tính có tai nghe tích hợp micro, gồm <strong>11 câu hỏi</strong> chia thành <strong>5 phần thi</strong> liên tiếp trong khoảng <strong>20 phút</strong>.
+                            </p>
+
+                            <div class="test-rule-notice">
+                                <strong>⚠️ Cập nhật quan trọng theo Format chính thức của ETS &amp; IIG Việt Nam (áp dụng từ 08/2021 đến nay):</strong>
+                                <br>• <strong>Tăng lên 2 câu Miêu tả tranh (Q3–Q4)</strong> và rút ngắn thời gian nói còn <strong>30 giây/tranh</strong> (trước đây là 1 tranh / 45 giây).
+                                <br>• <strong>Loại bỏ dạng câu hỏi Đề xuất giải pháp (Propose a Solution)</strong>.
+                                <br>• <strong>Tăng thời gian chuẩn bị Câu 11 (Express an Opinion)</strong> từ 30 giây lên <strong>45 giây</strong> (nói 60 giây).
+                                <br>• Trong phòng thi thật, hệ thống tự động đếm ngược <em>Preparation Time</em> → phát tiếng <em>Beep</em> → ghi âm <em>Response Time</em> và tự chuyển câu.
+                            </div>
+
+                            <div class="score-table-wrap">
+                                <table class="iig-format-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Phần</th>
+                                            <th>Câu số</th>
+                                            <th>Dạng câu hỏi (Task)</th>
+                                            <th>Thời gian chuẩn bị</th>
+                                            <th>Thời gian trả lời</th>
+                                            <th>Thang điểm</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="part-tag part-tag-1">Part 1</span></td>
+                                            <td><strong>Câu 1 – 2</strong></td>
+                                            <td>
+                                                <span class="task-name-en">Read a Text Aloud</span>
+                                                <span class="task-name-vi">Đọc to một đoạn văn bản</span>
+                                            </td>
+                                            <td><span class="time-pill time-prep">⏱ 45 giây / câu</span></td>
+                                            <td><span class="time-pill time-speak">🎙 45 giây / câu</span></td>
+                                            <td><span class="scale-badge">0 – 3 điểm</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="part-tag part-tag-2">Part 2</span></td>
+                                            <td><strong>Câu 3 – 4</strong></td>
+                                            <td>
+                                                <span class="task-name-en">Describe a Picture</span>
+                                                <span class="task-name-vi">Miêu tả bức tranh (2 tranh)</span>
+                                            </td>
+                                            <td><span class="time-pill time-prep">⏱ 45 giây / câu</span></td>
+                                            <td><span class="time-pill time-speak">🎙 30 giây / câu</span></td>
+                                            <td><span class="scale-badge">0 – 3 điểm</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="part-tag part-tag-3">Part 3</span></td>
+                                            <td><strong>Câu 5 – 7</strong></td>
+                                            <td>
+                                                <span class="task-name-en">Respond to Questions</span>
+                                                <span class="task-name-vi">Trả lời chuỗi 3 câu hỏi ngắn</span>
+                                            </td>
+                                            <td><span class="time-pill time-prep">⏱ 3 giây / câu</span></td>
+                                            <td>
+                                                <span class="time-pill time-speak">🎙 Q5–6: 15 giây</span><br>
+                                                <span class="time-pill time-speak" style="margin-top:4px;">🎙 Q7: 30 giây</span>
+                                            </td>
+                                            <td><span class="scale-badge">0 – 3 điểm</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="part-tag part-tag-4">Part 4</span></td>
+                                            <td><strong>Câu 8 – 10</strong></td>
+                                            <td>
+                                                <span class="task-name-en">Respond to Questions Using Information Provided</span>
+                                                <span class="task-name-vi">Trả lời câu hỏi dựa trên bảng thông tin cho sẵn</span>
+                                            </td>
+                                            <td>
+                                                <span class="time-pill time-prep">📄 45s đọc bảng</span><br>
+                                                <span class="time-pill time-prep" style="margin-top:4px;">⏱ 3 giây / câu</span>
+                                            </td>
+                                            <td>
+                                                <span class="time-pill time-speak">🎙 Q8–9: 15 giây</span><br>
+                                                <span class="time-pill time-speak" style="margin-top:4px;">🎙 Q10: 30 giây</span>
+                                            </td>
+                                            <td><span class="scale-badge">0 – 3 điểm</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="part-tag part-tag-5">Part 5</span></td>
+                                            <td><strong>Câu 11</strong></td>
+                                            <td>
+                                                <span class="task-name-en">Express an Opinion</span>
+                                                <span class="task-name-vi">Trình bày quan điểm cá nhân</span>
+                                            </td>
+                                            <td><span class="time-pill time-prep">⏱ 45 giây</span></td>
+                                            <td><span class="time-pill time-speak">🎙 60 giây</span></td>
+                                            <td><span class="scale-badge scale-badge-max">0 – 5 điểm</span></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="2">TỔNG CỘNG: 5 PHẦN</td>
+                                            <td><strong>11 câu hỏi thực tế trên máy tính</strong></td>
+                                            <td colspan="2">Tổng thời lượng toàn bài: <strong>~20 phút</strong></td>
+                                            <td>Quy đổi <strong>0 – 200</strong></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- CARD 2: TIÊU CHÍ CHẤM ĐIỂM TOEIC SPEAKING (NGUỒN: IIG VIỆT NAM) -->
+                        <div class="cat-frame-card">
+                            <h2 class="instructions-heading">🎙️ 2. Tiêu Chí Chấm Điểm TOEIC Speaking</h2>
+                            <p class="instructions-intro">
+                                Thí sinh sẽ bắt đầu bài thi TOEIC SW với phần thi kỹ năng nói, các bạn sẽ được trang bị tai nghe cá nhân có kèm mic thu âm. Thí sinh cần chú ý lắng nghe các phần chỉ dẫn, hiệu lệnh được phát để bắt đầu trả lời các câu hỏi.
+                            </p>
+
+                            <div class="parts-detail-list">
+                                <!-- Part 1 -->
+                                <div class="skill-detail cat-frame-mini part-sky">
+                                    <div class="part-head-row">
+                                        <h4>📖 Tiêu chí chấm điểm TOEIC Speaking Part 1 — Read a Text Aloud (Câu 1 – 2)</h4>
+                                        <div class="part-meta-badges">
+                                            <span class="time-pill time-prep">Chuẩn bị: 45s</span>
+                                            <span class="time-pill time-speak">Đọc to: 45s</span>
+                                            <span class="scale-badge">0 – 3</span>
+                                        </div>
+                                    </div>
+                                    <p class="part-lead-text">
+                                        Trong phần thi <strong>Read A Text Aloud</strong> này, bạn sẽ cần đọc thành tiếng đoạn văn bản hiện trên màn hình. Bạn có <strong>45s để chuẩn bị trước</strong> và <strong>45s để đọc thành tiếng</strong>. Các đoạn văn bản xuất hiện trong đề thi Task 1 có thể là các đoạn thông báo, tin nhắn hoặc bản tin quảng cáo dịch vụ thường gặp trong cuộc sống hằng ngày &amp; môi trường làm việc công sở. Với phần thi này, câu trả lời của thí sinh sẽ được đánh giá bởi các tiêu chí về: <strong>Pronunciation</strong>; <strong>Intonation and Stress</strong>. Cụ thể như sau:
+                                    </p>
+                                    <ul class="criteria-check-list">
+                                        <li>✅ <strong>Phát âm - Pronunciation:</strong> Phát âm rõ ràng, đúng đắn và dễ hiểu; hạn chế các lỗi ngập ngừng khi đọc hay phát âm sai từ vựng. Giọng đọc rất ít bị ảnh hưởng bởi ngữ âm - ngữ điệu từ các ngôn ngữ khác ngoài tiếng Anh, đảm bảo nội dung được truyền tải rõ ràng.</li>
+                                        <li>✅ <strong>Ngữ điệu và Trọng âm - Intonation and Stress:</strong> Sử dụng các nhấn trọng âm từ, trọng âm câu; ngữ điệu và tông giọng của thí sinh lên hoặc xuống theo đúng chính tả, đúng ngữ cảnh của nội dung bài đọc. Bài đọc rất ít bị ảnh hưởng bởi cách phát âm hay diễn đạt ngữ điệu của các ngôn ngữ khác ngoài tiếng Anh.</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Part 2 -->
+                                <div class="skill-detail cat-frame-mini part-lavender">
+                                    <div class="part-head-row">
+                                        <h4>🖼️ Tiêu chí chấm điểm TOEIC Speaking Part 2 — Describe a Picture (Câu 3 – 4)</h4>
+                                        <div class="part-meta-badges">
+                                            <span class="time-pill time-prep">Chuẩn bị: 45s</span>
+                                            <span class="time-pill time-speak">Trả lời: 30s / tranh</span>
+                                            <span class="scale-badge">0 – 3</span>
+                                        </div>
+                                    </div>
+                                    <p class="part-lead-text">
+                                        Trong phần thi <strong>Describe A Picture</strong> này, bạn sẽ quan sát bức ảnh hiện trên màn hình. Bạn có <strong>45s để chuẩn bị trước</strong> và <strong>30s để trình bày câu trả lời</strong> <em>(theo format mới của ETS/IIG)</em>. Mục tiêu của phần thi này là bạn miêu tả được càng chi tiết về bức ảnh càng tốt. Các bức ảnh được đưa ra thường sẽ là các bối cảnh quen thuộc như tại nhà, ngoài đường phố hay nơi làm việc.
+                                    </p>
+                                    <p class="part-lead-text">
+                                        Sau audio hướng dẫn yêu cầu câu hỏi và hiệu lệnh <em>"Begin preparing now"</em> của narrator, bạn sẽ nghe tiếng <em>beep</em>, hãy dựa vào các tiếng bíp này để căn thời gian bắt đầu - kết thúc phần trả lời của mình. Để giành được điểm số tốt ở Part 2 này, ngoài các yêu cầu về <strong>Phát âm</strong> và <strong>Ngữ điệu</strong> của Part 1, thí sinh cần lưu ý tới các tiêu chí chấm điểm bổ sung bao gồm: <strong>Ngữ pháp - Từ vựng và Tính mạch lạc</strong> của câu. Cụ thể như sau:
+                                    </p>
+                                    <ul class="criteria-check-list">
+                                        <li>✅ <strong>Ngữ pháp - Grammar:</strong> Cấu trúc câu được sử dụng cần đa dạng, phản ánh đúng bối cảnh của câu trả lời. Ngữ pháp phù hợp góp phần lớn trong việc diễn đạt đúng và giúp câu trả lời trôi chảy.</li>
+                                        <li>✅ <strong>Từ vựng - Vocabulary:</strong> Sử dụng nhóm từ vựng phù hợp về nội dung, đa dạng ở độ khó và loại từ được đánh giá tốt. Từ vựng phù hợp ngữ cảnh góp phần lớn trong việc diễn đạt đúng và giúp trả lời trôi chảy.</li>
+                                        <li>✅ <strong>Sự mạch lạc - Cohesion:</strong> Phần trả lời cần có sự kết nối giữa các câu, các ý nhỏ; các phần chuyển ý và diễn đạt mượt mà, ít lặp từ hoặc tình trạng liệt kê. Rất ít hoặc có sự ngập ngừng không đáng kể trong suốt thời lượng trả lời cho phép.</li>
+                                    </ul>
+                                    <p class="part-summary-note">
+                                        💡 <strong>Tổng quan:</strong> Một bài miêu tả được đánh giá cao sẽ phản ánh đa dạng và đầy đủ các điểm đặc trưng nhất của bức ảnh được cho, nội dung bài nói dễ nghe, liền mạch và dễ hiểu. Lựa chọn sử dụng từ vựng và các cấu trúc câu miêu tả phù hợp với bối cảnh của bức tranh và liên quan tới nội dung được truyền đạt.
+                                    </p>
+                                </div>
+
+                                <!-- Part 3 & Part 4 -->
+                                <div class="skill-detail cat-frame-mini part-mint">
+                                    <div class="part-head-row">
+                                        <h4>💬📋 Tiêu chí chấm điểm TOEIC Speaking Part 3 &amp; Part 4 (Câu 5 – 10)</h4>
+                                        <div class="part-meta-badges">
+                                            <span class="time-pill time-prep">P3: 3s • P4: 45s đọc bảng + 3s</span>
+                                            <span class="time-pill time-speak">Q5,6,8,9: 15s • Q7,10: 30s</span>
+                                            <span class="scale-badge">0 – 3</span>
+                                        </div>
+                                    </div>
+                                    <p class="part-lead-text">
+                                        <strong>Part 3 và Part 4</strong> của TOEIC Speaking đều yêu cầu thí sinh trả lời set 3 câu hỏi được đưa ra dựa trên 1 sự kiện - bối cảnh có sẵn. Đây thường sẽ là lịch trình chi tiết về một hoạt động, sự kiện hoặc bảng giá, thông tin về sản phẩm,...
+                                    </p>
+                                    <p class="part-lead-text">
+                                        • Với <strong>TOEIC Speaking Part 3: Respond to Questions</strong>, bạn sẽ có thời gian <strong>3s</strong> để chuẩn bị trước khi bắt đầu phần trả lời của mình. Câu 5 và 6 được trả lời trong <strong>15s</strong>; câu 7 được trả lời trong <strong>30s</strong>.<br>
+                                        • Với <strong>TOEIC Speaking Part 4: Respond to Questions Using Information Provided</strong>, trước khi câu hỏi được phát, bạn sẽ có thêm <strong>45s</strong> để đọc toàn bộ bảng thông tin hiển thị trên màn hình. Lời khuyên cho bạn là hãy tận dụng tốt thời gian này để <em>take note</em> các keywords đắt giá trên giấy nháp. Câu 8 và 9 sẽ được trả lời trong <strong>15s</strong>; riêng với câu hỏi 10, bạn sẽ nghe audio question <strong>2 lần</strong> và được trả lời trong vòng <strong>30s</strong>.
+                                    </p>
+                                    <p class="part-lead-text">
+                                        Theo tài liệu hướng dẫn chính thức từ đơn vị ra đề thi TOEIC - ETS, Part 3 và Part 4 của TOEIC Speaking test có chung bộ tiêu chí đánh giá; ngoài các yêu cầu đã nêu của Part 1 và Part 2, thí sinh cần lưu ý thêm tới <strong>2 tiêu chí chấm điểm bổ sung</strong> bao gồm: <strong>Sự liên quan với ngữ cảnh</strong> và <strong>Tính hoàn chỉnh của nội dung</strong>. Cụ thể như sau:
+                                    </p>
+                                    <ul class="criteria-check-list">
+                                        <li>✅ <strong>Relevance of content - Sự liên quan của nội dung trả lời:</strong> Với câu hỏi tại Part 3 và Part 4 này, đề bài có đi kèm ngữ cảnh một tình huống cụ thể, do đó, việc trả lời câu hỏi đưa ra không chỉ đơn thuần là “trả lời cho xong”. Quan trọng hơn là việc câu trả lời đưa ra cần gắn kết trực tiếp với thông tin của bối cảnh đề bài, tránh trả lời lạc đề.</li>
+                                        <li>✅ <strong>Completeness of content - Sự hoàn chỉnh của câu trả lời:</strong> Tiêu chí này phản ánh việc câu trả lời thí sinh đưa ra có cung cấp đa dạng thông tin theo “situation” mà đề thi đã cung cấp trong thời gian cho phép hay không. Việc thí sinh trả lời đúng nhưng sử dụng quá ít thông tin có thể phát triển từ đề bài cũng khó để giành được điểm số cao. Ngược lại, câu trả lời quá lan man dẫn đến “cháy thời gian” so với quy định cũng không phải một chiến lược tối ưu.</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Part 5 / Question 11 -->
+                                <div class="skill-detail cat-frame-mini part-amber">
+                                    <div class="part-head-row">
+                                        <h4>💡 Tiêu chí chấm điểm TOEIC Speaking Câu hỏi 11 — Express an Opinion</h4>
+                                        <div class="part-meta-badges">
+                                            <span class="time-pill time-prep">Chuẩn bị: 45s</span>
+                                            <span class="time-pill time-speak">Trả lời: 60s</span>
+                                            <span class="scale-badge scale-badge-max">0 – 5</span>
+                                        </div>
+                                    </div>
+                                    <p class="part-lead-text">
+                                        Tương tự như với Part 3 và Part 4, <strong>Question 11: Express your opinion - Bày tỏ quan điểm</strong> cũng có tất cả các tiêu chí chấm điểm của TOEIC Speaking bao gồm: <em>pronunciation, intonation and stress, grammar, vocabulary, cohesion, relevance of content và completeness of content</em>.
+                                    </p>
+                                    <p class="part-lead-text">
+                                        Đây là phần thi có yêu cầu bài nói với thời lượng trả lời dài nhất và khó nhất trong set câu hỏi của cả bài thi Speaking. Do đó, để giành được điểm số cao, ngoài các tiêu chí về phần nghe - ngữ âm thì bài thi nói của thí sinh cần có nội dung “quan điểm hay”. Sự lựa chọn hoặc quan điểm được thí sinh đưa ra cần phải dễ hiểu, duy trì được lập luận xuyên suốt và có tính liên kết rõ ràng giữa các ý:
+                                    </p>
+                                    <ul class="criteria-check-list">
+                                        <li>✅ Quan điểm - ý kiến được đưa ra và giải thích rõ ràng bằng các ví dụ, dẫn chứng, lập luận cụ thể; các luận điểm liên kết chặt chẽ với nhau và với toàn bộ nội dung.</li>
+                                        <li>✅ Phần nói trả lời của thí sinh rõ ràng, liền mạch, không có hoặc ít xảy ra tình trạng ngập ngừng hay dừng quá lâu để suy nghĩ trong quá trình thi.</li>
+                                        <li>✅ Phát âm, ngữ điệu, tông giọng phù hợp với thái độ của người nói trong việc bày tỏ quan điểm cá nhân.</li>
+                                        <li>✅ Cấu trúc ngữ pháp đa dạng từ cơ bản đến nâng cao; vốn từ vựng được sử dụng có liên quan đến nhóm chủ đề mà đề bài đưa ra, đảm bảo tính đúng đắn và mạch lạc của nội dung, góp phần truyền tải hiệu quả các ý tưởng của người nói.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Nguồn IIG Việt Nam -->
+                            <div class="iig-source-cite">
+                                <i class="fa-solid fa-bookmark"></i>
+                                <span><strong>Nguồn tham khảo chính thức:</strong> <a href="https://iigvietnam.com/" target="_blank" rel="noopener noreferrer">IIG Việt Nam (iigvietnam.com)</a> — Tổ chức đại diện chính thức và duy nhất của Viện Khảo thí Giáo dục Hoa Kỳ (ETS) tại Việt Nam.</span>
+                            </div>
+                        </div>
+
+                        <!-- CARD 3: THANG ĐIỂM 0-200 & 8 MỨC TRÌNH ĐỘ CHUẨN IIG -->
+                        <div class="cat-frame-card">
+                            <h2 class="instructions-heading">🏆 3. Thang Điểm (0 – 200) &amp; 8 Mức Trình Độ TOEIC Speaking</h2>
+                            <div class="scoring-rules-grid">
+                                <div class="scoring-rule-pill">
+                                    <span class="rule-pill-icon">🎯</span>
+                                    <div>
+                                        <strong>Thang điểm 0 – 200:</strong> Tổng điểm thô từ 11 câu (Q1–10: 0–3 điểm; Q11: 0–5 điểm) được quy đổi sang thang <strong>0 – 200</strong> theo bội số của 10.
+                                    </div>
+                                </div>
+                                <div class="scoring-rule-pill">
+                                    <span class="rule-pill-icon">👩‍⚖️</span>
+                                    <div>
+                                        <strong>Chấm điểm chuẩn quốc tế:</strong> File ghi âm được gửi mã hóa cho đội ngũ giám khảo ETS chấm độc lập từng câu hỏi để đảm bảo tính khách quan tuyệt đối.
+                                    </div>
+                                </div>
+                                <div class="scoring-rule-pill">
+                                    <span class="rule-pill-icon">🌍</span>
+                                    <div>
+                                        <strong>Mốc quy đổi CEFR chính thức:</strong> A1 từ <strong>50</strong> • A2 từ <strong>90</strong> • B1 từ <strong>120</strong> • B2 từ <strong>160</strong> • C1 đạt <strong>200</strong> điểm.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cefr-levels-title">📊 Bảng 8 Mức Trình Độ Năng Lực (Proficiency Levels 1 – 8)</div>
+                            <div class="level-grid">
+                                <div class="level-card lvl-1">
+                                    <div class="level-top">
+                                        <span class="level-badge">Level 1</span>
+                                        <span class="level-cefr">Pre-A1</span>
+                                    </div>
+                                    <div class="level-score">0 – 30</div>
+                                    <div class="level-desc">Chưa thể phản hồi câu hỏi hoặc chỉ nói được vài từ rời rạc, khó hiểu.</div>
+                                </div>
+
+                                <div class="level-card lvl-2">
+                                    <div class="level-top">
+                                        <span class="level-badge">Level 2</span>
+                                        <span class="level-cefr">A1 (50+)</span>
+                                    </div>
+                                    <div class="level-score">40 – 50</div>
+                                    <div class="level-desc">Có thể đọc văn bản đơn giản nhưng còn nhiều lỗi phát âm, gặp khó khi tự đặt câu.</div>
+                                </div>
+
+                                <div class="level-card lvl-3">
+                                    <div class="level-top">
+                                        <span class="level-badge">Level 3</span>
+                                        <span class="level-cefr">A1</span>
+                                    </div>
+                                    <div class="level-score">60 – 70</div>
+                                    <div class="level-desc">Nói được câu ngắn rất cơ bản nhưng vốn từ hạn chế và dễ ngập ngừng khi diễn đạt.</div>
+                                </div>
+
+                                <div class="level-card lvl-4">
+                                    <div class="level-top">
+                                        <span class="level-badge">Level 4</span>
+                                        <span class="level-cefr">A2 (90+)</span>
+                                    </div>
+                                    <div class="level-score">80 – 100</div>
+                                    <div class="level-desc">Trả lời được câu hỏi đơn giản, miêu tả tranh cơ bản nhưng lập luận dài còn rời rạc.</div>
+                                </div>
+
+                                <div class="level-card lvl-5">
+                                    <div class="level-top">
+                                        <span class="level-badge">Level 5</span>
+                                        <span class="level-cefr">B1 (120+)</span>
+                                    </div>
+                                    <div class="level-score">110 – 120</div>
+                                    <div class="level-desc">Giao tiếp được trong tình huống quen thuộc, nêu quan điểm rõ ý nhưng vẫn còn lỗi ngữ pháp/từ vựng.</div>
+                                </div>
+
+                                <div class="level-card lvl-6">
+                                    <div class="level-top">
+                                        <span class="level-badge">Level 6</span>
+                                        <span class="level-cefr">B1+</span>
+                                    </div>
+                                    <div class="level-score">130 – 150</div>
+                                    <div class="level-desc">Diễn đạt mạch lạc, dễ hiểu, giải thích được quan điểm &amp; xử lý bảng thông tin khá tự tin.</div>
+                                </div>
+
+                                <div class="level-card lvl-7">
+                                    <div class="level-top">
+                                        <span class="level-badge">Level 7</span>
+                                        <span class="level-cefr">B2 (160+)</span>
+                                    </div>
+                                    <div class="level-score">160 – 180</div>
+                                    <div class="level-desc">Nói trôi chảy, phát âm &amp; ngữ điệu tốt, lập luận thuyết phục trong hầu hết tình huống công sở.</div>
+                                </div>
+
+                                <div class="level-card lvl-8">
+                                    <div class="level-top">
+                                        <span class="level-badge">Level 8</span>
+                                        <span class="level-cefr">C1 (200)</span>
+                                    </div>
+                                    <div class="level-score">190 – 200</div>
+                                    <div class="level-desc">Sử dụng tiếng Anh nói cực kỳ tự nhiên, chính xác, liên kết chặt chẽ và chuyên nghiệp ở mức cao nhất.</div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Jump CTA -->
+                            <div class="home-quick-grid">
+                                <button type="button" class="quick-cta-card" onclick="navigateSidebar('part1')">
+                                    <div>
+                                        <div class="quick-cta-title">📚 Bắt đầu Bài giảng &amp; Tự luyện theo Part</div>
+                                        <div class="quick-cta-desc">Học chiến thuật, khung trả lời, từ vựng &amp; bài mẫu từ Part 1 đến Part 5.</div>
+                                    </div>
+                                    <span class="quick-cta-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                                </button>
+
+                                <button type="button" class="quick-cta-card cta-cbt" onclick="navigateSidebar('mock01')">
+                                    <div>
+                                        <div class="quick-cta-title">🎙️ Vào Phòng Thi Thử CBT Bấm Giờ</div>
+                                        <div class="quick-cta-desc">Luyện phản xạ chuẩn đồng hồ Prep/Response &amp; ghi âm trực tiếp như thi thật tại IIG.</div>
+                                    </div>
+                                    <span class="quick-cta-arrow"><i class="fa-solid fa-microphone-lines"></i></span>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- =====================================================
+                         2. PART 01 — READ A TEXT ALOUD (6 BÀI PRACTICE COLLINS)
+                         ===================================================== -->
+                    <section id="part1-section" class="content-section">
+                        <div id="part1-root"></div>
+                    </section>
+
+                    <!-- =====================================================
+                         3. PART 02 — DESCRIBE A PICTURE (4 BƯỚC & TỪ VỰNG)
+                         ===================================================== -->
+                    <section id="part2-section" class="content-section">
+                        <div id="part2-root"></div>
+                    </section>
+
+                    <!-- =====================================================
+                         4. WORKSPACE VIEW (PARTS 3-5 & CBT MOCK TESTS)
+                         ===================================================== -->
+                    <section id="workspace-section" class="content-section">
+                        <div class="cat-frame-card">
+                            <div class="placeholder-box">
+                                <div class="placeholder-emoji" id="ws-emoji">🎙️</div>
+                                <h2 class="placeholder-title" id="ws-title">PART 1: READ A TEXT ALOUD</h2>
+                                <p class="placeholder-desc" id="ws-desc">
+                                    Nội dung bài giảng, từ vựng, audio mẫu và bài tập tự ghi âm cho phần này sẽ được Miss Nguyệt cập nhật ngay tiếp theo!
+                                </p>
+                                <div class="placeholder-meta-row" id="ws-meta"></div>
+                                <button type="button" class="btn-primary-cat" onclick="navigateSidebar('home')">
+                                    <i class="fa-solid fa-house"></i> Quay lại Trang Chủ (Định dạng IIG)
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Brand signature moved to top header -->
+
+    <!-- Supabase AI & Teacher Speaking Grader (đồng bộ chuẩn TOEIC Speaking) -->
+    <script src="speaking-grader-config.js?v=20261211_v8"></script>
+    <script src="speaking-grader.js?v=20261229_v22"></script>
+    <!-- Recording & Teacher Submission Studio -->
+    <script src="js/recorder.js?v=20261229_v8"></script>
+    <!-- Part 1 & Part 2 Modules -->
+    <script src="data/part1_data.js?v=20261211_v5"></script>
+    <script src="js/part1.js?v=20261229_v6"></script>
+    <script src="js/part2.js?v=20261229_v41"></script>
+    <!-- App Logic -->
+    <script src="js/app.js?v=20261229_v16"></script>
+    <!-- E-Learning Profile Access Gate & Live Classroom Monitor -->
+    <script src="vstep_access_tracker.js?v=20261211_v5" data-site-id="toeicspeaking" data-site-name="TOEIC SPEAKING"></script>
+</body>
+</html>
