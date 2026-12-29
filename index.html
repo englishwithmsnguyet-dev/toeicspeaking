@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261229_v28">
+    <link rel="stylesheet" href="css/style.css?v=20261230_v29">
     <link rel="stylesheet" href="speaking-grader.css?v=20261229_v10">
 </head>
 <body>
@@ -184,6 +184,9 @@
                         </button>
                         <input type="file" id="user-backup-file-input" accept=".json,application/json" style="display:none;" onchange="handleUserRestoreFile(this)">
                     </div>
+                    <button type="button" id="btn-logout" class="sidebar-backup-btn logout" onclick="logoutUser()" title="Đăng xuất khỏi tài khoản hiện tại (dữ liệu đã lưu vẫn được giữ nguyên)">
+                        <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                    </button>
                     <div class="sidebar-cat-tip">
                         🐾 <strong>Mẹo thi TOEIC Speaking:</strong> Tận dụng tối đa thời gian chuẩn bị (<em>Prep Time</em>) để lên ý nhanh, nói rõ âm cuối và giữ ngữ điệu tự nhiên nhé!
                     </div>
@@ -656,7 +659,7 @@
     <script src="js/part1.js?v=20261229_v6"></script>
     <script src="js/part2.js?v=20261229_v43"></script>
     <!-- App Logic -->
-    <script src="js/app.js?v=20261229_v16"></script>
+    <script src="js/app.js?v=20261230_v17"></script>
     <!-- E-Learning Profile Access Gate & Live Classroom Monitor -->
     <script src="vstep_access_tracker.js?v=20261211_v5" data-site-id="toeicspeaking" data-site-name="TOEIC SPEAKING"></script>
 </body>

@@ -129,6 +129,7 @@
         state.isTeacher = !!isTeacher;
 
         try {
+            sessionStorage.removeItem('toeic_speaking_logged_out');
             sessionStorage.setItem('toeic_speaking_name', state.studentName);
             sessionStorage.setItem('toeic_speaking_class', state.studentClass);
             sessionStorage.setItem('toeic_speaking_teacher', state.isTeacher ? '1' : '0');
@@ -146,6 +147,12 @@
         if (loginScreen) loginScreen.classList.remove('active');
         if (appScreen) appScreen.classList.add('active');
 
+        if (state.currentView === 'part1' && window.Part1Manager && typeof window.Part1Manager.render === 'function') {
+            window.Part1Manager.render();
+        }
+        if (state.currentView === 'part2' && window.Part2Manager && typeof window.Part2Manager.render === 'function') {
+            window.Part2Manager.render();
+        }
         if (window.ToeicGraderBell) {
             if (typeof window.ToeicGraderBell.updateVisibility === 'function') {
                 window.ToeicGraderBell.updateVisibility();
@@ -156,12 +163,62 @@
         }
     }
 
+    window.logoutUser = function () {
+        if (!confirm('Bạn muốn đăng xuất khỏi tài khoản hiện tại?\n(Tiến độ học và lịch sử bài sửa đã lưu vẫn được giữ nguyên.)')) return;
+
+        if (window.VstepSpeakingGrader && typeof window.VstepSpeakingGrader.stopActiveTts === 'function') {
+            window.VstepSpeakingGrader.stopActiveTts();
+        }
+        document.querySelectorAll('audio').forEach((a) => {
+            try { a.pause(); } catch (_) {}
+        });
+
+        state.studentName = '';
+        state.studentClass = '';
+        state.isTeacher = false;
+
+        try {
+            sessionStorage.removeItem('toeic_speaking_name');
+            sessionStorage.removeItem('toeic_speaking_class');
+            sessionStorage.removeItem('toeic_speaking_teacher');
+            sessionStorage.setItem('toeic_speaking_logged_out', '1');
+        } catch (_) {}
+
+        const displayEl = $('display-name');
+        if (displayEl) displayEl.textContent = 'Khách';
+
+        showLoginError('');
+        ['fullName', 'classCode', 'accessPassword'].forEach((id) => {
+            const el = $(id);
+            if (el) el.value = '';
+        });
+
+        // Close mobile sidebar drawer if open (keep desktop sidebar expanded)
+        if (window.innerWidth <= 960 && typeof window.toggleAppSidebar === 'function') {
+            window.toggleAppSidebar(false);
+        }
+
+        const appScreen = $('app-screen');
+        const loginScreen = $('login-screen');
+        if (appScreen) appScreen.classList.remove('active');
+        if (loginScreen) loginScreen.classList.add('active');
+
+        if (window.ToeicGraderBell && typeof window.ToeicGraderBell.updateVisibility === 'function') {
+            window.ToeicGraderBell.updateVisibility();
+        }
+        const nameEl = $('fullName');
+        if (nameEl) nameEl.focus();
+    };
+
     window.ToeicSpeakingAuth = {
         getIdentity() {
             if (state.studentName) {
                 return { name: state.studentName, classCode: state.studentClass || 'TOEIC2026' };
             }
             try {
+                if (sessionStorage.getItem('toeic_speaking_logged_out') === '1') {
+                    return { name: '', classCode: 'TOEIC2026' };
+                }
                 const ssoRaw = localStorage.getItem('vstep_elearning_sso_v1');
                 if (ssoRaw) {
                     const sso = JSON.parse(ssoRaw);
@@ -185,6 +242,7 @@
         isTeacher() {
             if (state.isTeacher) return true;
             try {
+                if (sessionStorage.getItem('toeic_speaking_logged_out') === '1') return false;
                 if (localStorage.getItem('vstep_elearning_teacher_v1')) return true;
                 const ssoRaw = localStorage.getItem('vstep_elearning_sso_v1');
                 if (ssoRaw) {
@@ -199,6 +257,7 @@
 
     function tryAutoEnterFromPortalSSO() {
         try {
+            if (sessionStorage.getItem('toeic_speaking_logged_out') === '1') return false;
             // 1. Check Teacher Portal session
             const teacherRaw = localStorage.getItem('vstep_elearning_teacher_v1');
             if (teacherRaw) {
